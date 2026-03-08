@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mia Martinez · Primer Añito</title>
+
+<!-- Fuentes: Pacifico (títulos) y Poppins (texto general) tal como te gusta -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd1e8,#ffe4f2,#fff6fb);
+overflow:hidden;
+position:relative;
+}
+
+/* Fondo lunares animados */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(#ffffff80 4px,transparent 4px);
+background-size:50px 50px;
+animation:fondo 40s linear infinite;
+z-index:0;
+}
+
+@keyframes fondo{
+from{transform:translate(0,0);}
+to{transform:translate(-300px,-300px);}
+}
+
+/* ===== CORAZONES ===== */
+
+.corazon{
+position:fixed;
+top:-10px;
+font-size:22px;
+animation:caer linear forwards;
+z-index:1;
+pointer-events:none;
+}
+
+@keyframes caer{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.card{
+position:relative;
+width:95%;
+max-width:500px;
+background:white;
+border-radius:45px;
+box-shadow:0 25px 60px rgba(255,105,180,0.3);
+overflow:hidden;
+z-index:2;
+}
+
+/* -------- PORTADA -------- */
+
+.portada{
+padding:35px 25px;
+text-align:center;
+background:linear-gradient(to bottom,#fff,#ffe6f2);
+}
+
+.minnie-img{
+width:100%;
+max-width:280px;
+margin:0 auto 15px;
+display:block;
+border-radius:20px;
+border:5px solid #ff99cc;
+box-shadow:0 10px 25px rgba(255,105,180,0.3);
+animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.titulo{
+font-family:'Pacifico',cursive;  /* Tal como te gusta */
+font-size:34px;
+color:#ff4da6;
+margin-bottom:10px;
+}
+
+.frase{
+font-size:18px;
+color:#b30059;
+margin-bottom:15px;
+font-family:'Poppins',sans-serif;
+font-weight:300;
+}
+
+.btn-ver{
+margin-top:20px;
+padding:15px 40px;
+border:none;
+border-radius:40px;
+background:#ff66b2;
+color:white;
+font-weight:700;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(255,0,128,0.3);
+transition:0.3s;
+font-family:'Poppins',sans-serif;
+}
+
+.btn-ver:hover{
+transform:scale(1.08);
+background:#e60073;
+}
+
+/* -------- DETALLES -------- */
+
+.detalles{
+display:none;
+padding:35px 25px;
+background:#fff0f7;
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.detalles.mostrar{
+display:block;
+}
+
+.nombre{
+font-family:'Pacifico',cursive;  /* Coincidiendo con el título */
+font-size:38px;
+color:#d63384;
+text-align:center;
+margin-bottom:20px;
+}
+
+.detalle{
+background:white;
+margin:12px 0;
+padding:14px;
+border-radius:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+font-weight:500;
+color:#5a1e3c;
+font-family:'Poppins',sans-serif;
+}
+
+/* Estilo para enlaces interactivos */
+.maps-link, .whatsapp-link{
+display:block;
+text-decoration:none;
+color:#5a1e3c;
+transition:0.3s;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+}
+
+.maps-link:hover, .whatsapp-link:hover{
+background:#ffe6f2;
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(255,105,180,0.2);
+}
+
+.maps-icon, .whatsapp-icon{
+display:inline-block;
+margin-left:5px;
+font-size:18px;
+}
+
+.whatsapp-icon{
+color:#25D366;
+}
+
+.frase-final{
+margin-top:20px;
+text-align:center;
+font-weight:600;
+color:#cc0066;
+font-family:'Poppins',sans-serif;
+}
+
+.btn-volver{
+margin-top:20px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:30px;
+background:#ff99cc;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+font-family:'Poppins',sans-serif;
+}
+
+.btn-volver:hover{
+background:#ff4da6;
+}
+
+.footer{
+text-align:center;
+padding:15px;
+background:#ff66b2;
+color:white;
+font-size:14px;
+font-family:'Poppins',sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PORTADA -->
+<div id="portada" class="portada">
+
+<img class="minnie-img" src="imagenes/Mia.png.jpeg" alt="Mia Martinez">
+
+<div class="titulo">Mi Primer Añito 🎀</div>
+<div class="frase">Te invito a celebrar mi dulce cumpleaños</div>
+
+<button id="btnVer" class="btn-ver">
+Ver Invitación 💖
+</button>
+
+</div>
+
+<!-- DETALLES -->
+<div id="detalles" class="detalles">
+
+<div class="nombre">Mia Martinez</div>
+
+<div class="detalle">📅 Fecha del Evento: 11/04/2026</div>
+<div class="detalle">⏰ Hora: 17:00 PM a 19:30 PM</div>
+
+<!-- DIRECCIÓN CON ENLACE A GOOGLE MAPS -->
+<div class="detalle">
+<a href="https://www.google.com/maps/place/25%C2%B025'30.2%22S+57%C2%B032'11.9%22W/@-25.4250745,-57.5366992,89m/data=!3m1!1e3!4m4!3m3!8m2!3d-25.4250419!4d-57.53664?hl=es&entry=ttu&g_ep=EgoyMDI2MDMwNC4xIKXMDSoASAFQAw%3D%3D" 
+   target="_blank" 
+   class="maps-link">
+   📍 Ubicación del Evento (Ver en Google Maps)
+   <span class="maps-icon">🗺️</span>
+</a>
+<small style="display:block; color:#ff66b2; margin-top:5px; font-size:12px;">📍 Coordenadas: 25°25'30.2"S 57°32'11.9"W</small>
+</div>
+
+<!-- NÚMERO DE CONFIRMACIÓN CON ENLACE A WHATSAPP -->
+<div class="detalle">
+<a href="https://wa.me/595991332984?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20primer%20añito%20de%20Mia%20Martinez%20🩷" 
+   target="_blank" 
+   class="whatsapp-link">
+   📞 Confirmar asistencia: 0991 332 984 (hasta el 22/03/2026)
+   <span class="whatsapp-icon">📱</span>
+</a>
+<small style="display:block; color:#25D366; margin-top:5px; font-size:12px;">💬 Confirmar por WhatsApp</small>
+</div>
+
+<div class="frase-final">
+💗 "Un añito lleno de amor, risas y ternura" 💗
+</div>
+
+<button id="btnVolver" class="btn-volver">
+⬅ Volver
+</button>
+
+</div>
+
+<div class="footer">
+🎀 Mia Martinez · 1 Añito 🎀
+</div>
+
+</div>
+
+<script>
+const portada = document.getElementById('portada');
+const detalles = document.getElementById('detalles');
+const btnVer = document.getElementById('btnVer');
+const btnVolver = document.getElementById('btnVolver');
+
+btnVer.addEventListener('click', function(){
+portada.style.display='none';
+detalles.classList.add('mostrar');
+});
+
+btnVolver.addEventListener('click', function(){
+portada.style.display='block';
+detalles.classList.remove('mostrar');
+});
+
+/* ===== CORAZONES AUTOMÁTICOS ===== */
+
+function crearCorazon(){
+const corazon = document.createElement("div");
+corazon.classList.add("corazon");
+
+const colores = ["#ff4da6","#ff99cc","#ff66b2","#ff1a8c"];
+corazon.innerHTML = "💖";
+
+corazon.style.left = Math.random() * 100 + "vw";
+corazon.style.color = colores[Math.floor(Math.random()*colores.length)];
+corazon.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+document.body.appendChild(corazon);
+
+setTimeout(() => {
+corazon.remove();
+}, 7000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
